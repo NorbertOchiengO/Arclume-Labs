@@ -1,12 +1,13 @@
-import { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Check, CircleAlert, LoaderCircle } from 'lucide-react'
 import Container from '../layout/Container.jsx'
 import SectionHeading from '../ui/SectionHeading.jsx'
 import Button from '../ui/Button.jsx'
 import ContactLinks from '../ui/ContactLinks.jsx'
-import { services } from '../../data/services.js'
-import { CONTACT_EMAIL, FORM_ENDPOINT } from '../../lib/contactConfig.js'
+import { useProducts } from '../../lib/ProductsContext.jsx'
+import { CONTACT_EMAIL_OVERRIDE, FORM_ENDPOINT } from '../../lib/contactConfig.js'
+import { useSiteContent } from '../../lib/SiteContent.jsx'
 
 // Submission (see src/lib/contactConfig.js and the README):
 //   - If VITE_FORM_ENDPOINT is set, the enquiry is POSTed to that form service and success is
@@ -23,7 +24,10 @@ const BUDGET_OPTIONS = [
   '$15,000+',
 ]
 
-const EMPTY = { name: '', email: '', organization: '', service: '', budget: '', message: '', website: '' }
+const TIMELINE_OPTIONS = ['As soon as possible', 'Within 1 month', '1 to 3 months', '3 to 6 months', 'Just exploring']
+
+const EMPTY = { name: '', email: '', organization: '', phone: '', service: '', budget: '', timeline: '', message: '', website: '' }
+const PHONE_PATTERN = /^\+?[\d\s().-]{7,20}$/
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 function validate(values) {
@@ -31,7 +35,8 @@ function validate(values) {
   if (values.name.trim().length < 2) errors.name = 'Enter your name.'
   if (!values.email.trim()) errors.email = 'Enter your email address.'
   else if (!EMAIL_PATTERN.test(values.email.trim())) errors.email = 'Enter a valid email address, like name@example.com.'
-  if (!values.service) errors.service = 'Choose the service you are interested in.'
+  if (values.phone.trim() && !PHONE_PATTERN.test(values.phone.trim())) errors.phone = 'Enter a valid phone number, or leave this blank.'
+  if (!values.service) errors.service = 'Choose a service or product you are interested in.'
   if (values.message.trim().length < 20) errors.message = 'Tell us a little more. Please write at least 20 characters.'
   return errors
 }
@@ -66,7 +71,9 @@ function Field({ id, label, optional = false, hint, error, children }) {
 
 const directLink = 'font-medium underline underline-offset-2'
 
-function StatusMessage({ status, errorText }) {
+function StatusMessage({ status, errorText, reference = '' }) {
+  const { business } = useSiteContent()
+  const CONTACT_EMAIL = CONTACT_EMAIL_OVERRIDE || business.email
   if (status === 'idle' || status === 'submitting') return null
 
   const success = 'border-success/40 bg-success/5 text-success'
@@ -76,7 +83,7 @@ function StatusMessage({ status, errorText }) {
     success: {
       icon: Check,
       className: success,
-      content: 'Thank you. Your enquiry has been sent. We will reply to the email address you provided.',
+      content: `Thank you. Your enquiry has been sent${reference ? ` (reference ${reference})` : ''}. We will reply to the email address you provided.`,
     },
     mailto: {
       icon: Check,
@@ -117,12 +124,25 @@ function StatusMessage({ status, errorText }) {
 }
 
 export default function Contact() {
+  const { business, services } = useSiteContent()
+  const CONTACT_EMAIL = CONTACT_EMAIL_OVERRIDE || business.email
   const [values, setValues] = useState(EMPTY)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
+  const [reference, setReference] = useState('')
   const [errorText, setErrorText] = useState('')
   const submitting = useRef(false) // guards against double submits before state has re-rendered
   const formRef = useRef(null)
+  const [searchParams] = useSearchParams()
+  const { products, getProduct } = useProducts()
+
+  // Links such as /?service=systems-erp#contact or /?product=slug#contact preselect the interest.
+  useEffect(() => {
+    const serviceId = searchParams.get('service')
+    const productId = searchParams.get('product')
+    const match = serviceId ? services.find((s) => s.id === serviceId)?.title : productId ? getProduct(productId)?.name : ''
+    if (match) setValues((current) => ({ ...current, service: match }))
+  }, [searchParams, getProduct, services])
 
   const update = (event) => {
     const { name, value } = event.target
@@ -148,7 +168,7 @@ export default function Contact() {
     setErrors(found)
     if (Object.keys(found).length > 0) {
       setStatus('idle')
-      const firstInvalid = ['name', 'email', 'service', 'message'].find((key) => found[key])
+      const firstInvalid = ['name', 'email', 'phone', 'service', 'message'].find((key) => found[key])
       formRef.current?.querySelector(`[name="${firstInvalid}"]`)?.focus()
       return
     }
@@ -157,8 +177,10 @@ export default function Contact() {
       name: values.name.trim(),
       email: values.email.trim(),
       organization: values.organization.trim(),
+      phone: values.phone.trim(),
       service: values.service,
       budget: values.budget,
+      timeline: values.timeline,
       message: values.message.trim(),
     }
 
@@ -172,6 +194,8 @@ export default function Contact() {
           body: JSON.stringify(payload),
         })
         if (!response.ok) throw new Error(`Form service responded with ${response.status}`)
+        const result = await response.json().catch(() => ({}))
+        setReference(typeof result.reference === 'string' ? result.reference : '')
         setValues(EMPTY)
         setStatus('success')
       } catch {
@@ -188,8 +212,10 @@ export default function Contact() {
       `Name: ${payload.name}`,
       `Email: ${payload.email}`,
       payload.organization ? `Organization: ${payload.organization}` : null,
-      `Service of interest: ${payload.service}`,
+      payload.phone ? `Phone: ${payload.phone}` : null,
+      `Service or product of interest: ${payload.service}`,
       payload.budget ? `Estimated budget: ${payload.budget}` : null,
+      payload.timeline ? `Timeline: ${payload.timeline}` : null,
       '',
       payload.message,
     ].filter((line) => line !== null)
@@ -213,12 +239,19 @@ export default function Contact() {
           <div className="mt-10 border-t border-obsidian/15 pt-8">
             <h3 className="text-lg font-semibold">Prefer to reach out directly?</h3>
             <ContactLinks className="mt-4" />
+            <p className="mt-6 text-sm text-slate">
+              Questions about pricing, timelines or support?{' '}
+              <Link to="/faq" className="font-medium text-electric underline underline-offset-2 hover:text-electric-hover">
+                Read the FAQ
+              </Link>
+              .
+            </p>
           </div>
         </div>
 
         <form ref={formRef} onSubmit={handleSubmit} noValidate className="rounded-lg border border-obsidian/10 bg-paper p-5 sm:p-8 lg:col-span-7">
           <div className="grid gap-5 sm:grid-cols-2">
-            <Field id="name" label="Name" error={errors.name}>
+            <Field id="name" label="Full name" error={errors.name}>
               <input
                 id="name"
                 name="name"
@@ -261,7 +294,22 @@ export default function Contact() {
               />
             </Field>
 
-            <Field id="service" label="Service of interest" error={errors.service}>
+            <Field id="phone" label="Phone number" optional error={errors.phone}>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                inputMode="tel"
+                value={values.phone}
+                onChange={update}
+                aria-invalid={errors.phone ? 'true' : undefined}
+                aria-describedby={describe('phone')}
+                className={inputClass(errors.phone)}
+              />
+            </Field>
+
+            <Field id="service" label="Service or product of interest" error={errors.service}>
               <select
                 id="service"
                 name="service"
@@ -272,15 +320,39 @@ export default function Contact() {
                 aria-describedby={describe('service')}
                 className={inputClass(errors.service)}
               >
-                <option value="">Select a service</option>
-                {services.map((service) => (
-                  <option key={service.id} value={service.title}>
-                    {service.title}
-                  </option>
-                ))}
+                <option value="">Select a service or product</option>
+                <optgroup label="Services">
+                  {services.map((service) => (
+                    <option key={service.id} value={service.title}>
+                      {service.title}
+                    </option>
+                  ))}
+                </optgroup>
+                {products.length > 0 && (
+                  <optgroup label="Products">
+                    {products.map((product) => (
+                      <option key={product.id} value={product.name}>
+                        {product.name}
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
                 <option value="Not sure yet">Not sure yet</option>
               </select>
             </Field>
+
+            <div className="sm:col-span-2">
+              <Field id="timeline" label="When would you like to start?" optional>
+                <select id="timeline" name="timeline" value={values.timeline} onChange={update} className={inputClass(false)}>
+                  <option value="">Select a timeframe</option>
+                  {TIMELINE_OPTIONS.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+            </div>
 
             <div className="sm:col-span-2">
               <Field id="budget" label="Estimated budget" optional>
@@ -340,7 +412,7 @@ export default function Contact() {
           </p>
 
           <div className="mt-5 space-y-4" aria-live="polite">
-            <StatusMessage status={status} errorText={errorText} />
+            <StatusMessage status={status} errorText={errorText} reference={reference} />
           </div>
 
           <Button type="submit" disabled={isSubmitting} aria-busy={isSubmitting} className="mt-6 w-full sm:w-auto">

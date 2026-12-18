@@ -4,7 +4,9 @@ export const services = [
     number: '01',
     title: 'Digital & Software',
     description:
-      'Custom websites, web applications, internal platforms, and digital products designed around real business needs.',
+      'Websites, web applications and custom software built around how your business actually works, so customers can find you and your team can get work done.',
+    serves:
+      'Businesses that need a website, an online service, or software that fits the way they work.',
     capabilities: [
       'Business websites',
       'Landing pages',
@@ -19,7 +21,9 @@ export const services = [
     number: '02',
     title: 'Systems & ERP',
     description:
-      'Connected business systems that help teams manage information, simplify operations, and make better decisions.',
+      'Connected business systems, from ERP and point-of-sale to workflow automation, so information is entered once and available where it is needed.',
+    serves:
+      'Organisations running on spreadsheets, paper or disconnected tools that want one joined-up system.',
     capabilities: [
       'ERP solutions',
       'POS systems',
@@ -34,7 +38,9 @@ export const services = [
     number: '03',
     title: 'Infrastructure',
     description:
-      'Reliable technology foundations for the devices, networks, and systems that businesses depend on.',
+      'Dependable networks, devices and set-up planning, so the technology your business relies on keeps working.',
+    serves:
+      'Offices and small businesses setting up or maintaining their computers and networks.',
     capabilities: [
       'Network installation and configuration',
       'Hardware setup',
@@ -49,7 +55,9 @@ export const services = [
     number: '04',
     title: 'Creative & Identity',
     description:
-      "Clear, distinctive visual identities and digital interfaces that communicate a brand's purpose.",
+      'Brand identities, graphics and interface design that make a business easy to recognise and easy to understand.',
+    serves:
+      'New and established businesses building or refreshing how they look and communicate.',
     capabilities: [
       'Branding and visual identity',
       'Graphic design',
@@ -64,7 +72,9 @@ export const services = [
     number: '05',
     title: 'Technology Services',
     description:
-      'Practical technical support that keeps existing technology useful, secure, and dependable.',
+      'Practical support, updates and advice that keep existing technology secure and dependable.',
+    serves:
+      'Businesses that already have systems in place and want them looked after.',
     capabilities: [
       'IT support',
       'Software updates',

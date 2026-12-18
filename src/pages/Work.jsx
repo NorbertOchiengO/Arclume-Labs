@@ -2,9 +2,10 @@ import Container from '../components/layout/Container.jsx'
 import SectionHeading from '../components/ui/SectionHeading.jsx'
 import ProjectCard from '../components/ui/ProjectCard.jsx'
 import Button from '../components/ui/Button.jsx'
-import { projects } from '../data/projects.js'
+import { useSiteContent } from '../lib/SiteContent.jsx'
 
 export default function Work() {
+  const { projects } = useSiteContent()
   return (
     <section aria-labelledby="work-page-heading" className="py-16 lg:py-24">
       <Container>

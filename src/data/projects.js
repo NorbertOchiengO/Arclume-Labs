@@ -13,10 +13,18 @@
 // `image` is the project's screenshot in public/work/ (create them with `npm run screenshots`).
 // Until a file exists, or if it fails to load, the card shows a typographic preview instead.
 // `technologies` is intentionally omitted: the stacks have not been verified.
+//
+// Case-study pages (/work/:id) show `description`, `highlights` (a restatement of what the live site
+// shows) and the screenshot. Add the optional fields below ONLY with facts you can stand behind;
+// each one appears on the page as soon as it is filled in:
+//   challenge: 'The problem the client or brief set out to solve.',
+//   solution: 'What was built to address it.',
+//   technologies: ['React', '...'],
 
 export const projects = [
   {
     id: 'arclume-freight',
+    highlights: ['Transportation', 'Warehousing', 'Cargo handling', 'Last-mile delivery', 'Online shipping-quote request'],
     title: 'ARCLUME Freight',
     category: 'Logistics & Transport',
     type: 'Portfolio demo',
@@ -28,7 +36,54 @@ export const projects = [
     palette: { bg: '#14263D', fg: '#F6F5F1', accent: '#8FA7FF' },
   },
   {
+  id: 'riftora',
+  title: 'RIFTORA',
+  category: 'Travel & Tourism',
+  type: 'Live website',
+  description:
+    'A travel and experiences platform designed to showcase curated getaways, tours and events, bringing trip discovery and travel management into one digital experience.',
+  url: 'https://riftora-mu.vercel.app/',
+  featured: true,
+  image: '/work/riftora.jpg',
+  highlights: [
+    'Travel and getaway discovery',
+    'Tour and experience listings',
+    'Event discovery',
+    'Trip management',
+    'Administrative management'
+  ],
+  palette: {
+  bg: '#102E2A',
+  fg: '#F6F5F1',
+  accent: '#D6B779'
+},
+},
+{
+  id: 'cbg-industries',
+  title: 'CBG Industries Ltd',
+  category: 'Industrial & Manufacturing',
+  type: 'Live website',
+  description:
+    'A corporate website and industrial materials catalogue designed to introduce CBG Industries, showcase product categories and provide a channel for prospective customers to make supply enquiries.',
+  url: 'https://cbgindustries-ltd.vercel.app/',
+  featured: true,
+  image: '/work/cbg-industries.jpg',
+  highlights: [
+    'Corporate company profile',
+    'Industrial materials catalogue',
+    'Product category exploration',
+    'Product enquiry pathways',
+    'Quote request interface'
+  ],
+  palette: {
+  bg: '#172B3D',
+  fg: '#F6F5F1',
+  accent: '#65B5D8'
+},
+},
+  {
     id: 'novacare-health-centre',
+    highlights: ['Services', 'Sample clinicians', 'Demonstration appointment request'],
     title: 'NovaCare Health Centre',
     category: 'Healthcare',
     type: 'Concept',
@@ -41,6 +96,7 @@ export const projects = [
   },
   {
     id: 'imara-impact-foundation',
+    highlights: ['Programs', 'Ways to get involved', 'Focus on youth empowerment, education access and sustainable livelihoods'],
     title: 'Imara Impact Foundation',
     category: 'Nonprofit & Impact',
     type: 'Concept',
@@ -53,6 +109,7 @@ export const projects = [
   },
   {
     id: 'thousand-sunny-resort',
+    highlights: ['Sample rooms', 'Experiences', 'Dining', 'Demonstration stay enquiry'],
     title: 'Thousand Sunny Resort',
     category: 'Hospitality & Resorts',
     type: 'Concept',
@@ -70,6 +127,7 @@ export const projects = [
   },
   {
     id: 'wings-of-freedom',
+    highlights: ['Flight search', 'Fare deals', 'Destinations', 'Cabin classes', 'Loyalty program'],
     title: 'Wings of Freedom',
     category: 'Aviation & Travel',
     type: 'Concept',
@@ -82,6 +140,7 @@ export const projects = [
   },
   {
     id: 'winrose-pharma',
+    highlights: ['Services', 'Opening hours', 'Location', 'Medicine requests sent through WhatsApp'],
     title: 'Winrose Pharma',
     category: 'Pharmacy & Healthcare',
     type: 'Live website',
@@ -95,3 +154,12 @@ export const projects = [
 ]
 
 export const featuredProjects = projects.filter((project) => project.featured)
+
+// Plain-language explanation of each project type, shown on the case-study page.
+export const projectTypeNotes = {
+  Concept: 'A concept: a fictional organisation designed as a portfolio piece. It is not a client project.',
+  'Portfolio demo': 'A portfolio demonstration. Its own website labels it as a demo.',
+  'Live website': 'A live website you can visit.',
+}
+
+export const getProject = (id) => projects.find((project) => project.id === id)

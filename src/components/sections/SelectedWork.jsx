@@ -3,7 +3,7 @@ import Container from '../layout/Container.jsx'
 import SectionHeading from '../ui/SectionHeading.jsx'
 import ProjectCard from '../ui/ProjectCard.jsx'
 import Button from '../ui/Button.jsx'
-import { featuredProjects } from '../../data/projects.js'
+import { useSiteContent } from '../../lib/SiteContent.jsx'
 
 // Varied grid on desktop: wide/narrow alternating columns, with the large cards given more height.
 const layout = [
@@ -14,6 +14,7 @@ const layout = [
 ]
 
 export default function SelectedWork() {
+  const { featuredProjects } = useSiteContent()
   return (
     <section id="work" tabIndex={-1} aria-labelledby="work-heading" className="scroll-mt-16 py-20 outline-none lg:scroll-mt-[72px] lg:py-28">
       <Container>

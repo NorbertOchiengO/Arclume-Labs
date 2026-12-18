@@ -5,9 +5,8 @@ import Button from '../ui/Button.jsx'
 import HashLink from '../ui/HashLink.jsx'
 import ContactLinks from '../ui/ContactLinks.jsx'
 import { Wordmark } from './Navbar.jsx'
-import { legalLinks, navLinks, primaryAction, socialLinks } from '../../data/navigation.js'
-import { services } from '../../data/services.js'
-import { projects } from '../../data/projects.js'
+import { helpLinks, legalLinks, navLinks, primaryAction } from '../../data/navigation.js'
+import { useSiteContent } from '../../lib/SiteContent.jsx'
 
 const linkClass =
   'inline-flex min-h-11 items-center text-sm text-porcelain/70 transition-colors duration-200 hover:text-white'
@@ -22,6 +21,7 @@ function Column({ title, children }) {
 }
 
 export default function Footer() {
+  const { services, projects, socialLinks, footerOverview } = useSiteContent()
   const year = new Date().getFullYear()
 
   return (
@@ -34,8 +34,8 @@ export default function Footer() {
             </div>
             <p className="mt-5 font-display text-xl font-medium leading-snug">Where Ideas Become Infrastructure.</p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-porcelain/70">
-              An independent technology and digital studio working across software, systems, infrastructure, and
-              creative design.
+              {footerOverview ||
+                'An independent technology and digital studio working across software, systems, infrastructure, and creative design.'}
             </p>
             <ContactLinks tone="dark" className="mt-6" />
             <Button to={primaryAction.to} className="mt-5">
@@ -86,8 +86,8 @@ export default function Footer() {
               ))}
             </Column>
 
-            <Column title="Legal">
-              {legalLinks.map((link) => (
+            <Column title="Help & legal">
+              {[...helpLinks, ...legalLinks].map((link) => (
                 <li key={link.to}>
                   <Link to={link.to} className={linkClass}>
                     {link.label}

@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 
 // One row of the services list: number, title + description, capabilities.
@@ -19,6 +21,18 @@ export default function ServiceItem({ service }) {
               </li>
             ))}
           </ul>
+          {service.serves && (
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-obsidian/80">
+              <span className="font-medium">Suited to:</span> {service.serves}
+            </p>
+          )}
+          <Link
+            to={`/?service=${service.id}#contact`}
+            className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-electric underline decoration-electric/30 underline-offset-4 transition-colors hover:text-electric-hover"
+          >
+            Enquire about {service.title}
+            <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </Link>
         </div>
       </article>
     </Reveal>

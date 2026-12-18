@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-# After you have a domain, add:  Sitemap: https://YOUR-DOMAIN/sitemap.xml
+Sitemap: https://arclumelab.co.ke/sitemap.xml

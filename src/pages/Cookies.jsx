@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { LegalPage, LegalSection } from '../components/layout/LegalPage.jsx'
-import { business } from '../data/business.js'
+import { useSiteContent } from '../lib/SiteContent.jsx'
 
 export default function Cookies() {
+  const { business } = useSiteContent()
   return (
     <LegalPage
       title="Cookies Policy"

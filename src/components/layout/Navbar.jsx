@@ -29,7 +29,13 @@ export default function Navbar() {
   const buttonRef = useRef(null)
   const onHome = pathname === '/'
   const activeSection = useActiveSection(sectionIds, onHome)
-  const activeId = pathname === '/work' ? 'work' : activeSection
+  const activeId = pathname.startsWith('/work')
+    ? 'work'
+    : pathname.startsWith('/products')
+      ? 'products'
+      : onHome
+        ? activeSection || 'home'
+        : ''
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -82,14 +88,14 @@ export default function Navbar() {
                 <HashLink
                   to={link.to}
                   aria-current={active ? 'true' : undefined}
-                  className={`relative inline-flex min-h-11 items-center rounded-md px-3.5 text-sm transition-colors duration-200 hover:text-electric ${
+                  className={`relative inline-flex min-h-11 items-center rounded-md px-3 text-sm transition-colors duration-200 hover:text-electric xl:px-3.5 ${
                     active ? 'text-obsidian' : 'text-slate'
                   }`}
                 >
                   {link.label}
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-3.5 bottom-2 h-px bg-electric transition-transform duration-300 origin-left ${
+                    className={`absolute inset-x-3 bottom-2 h-px bg-electric xl:inset-x-3.5 transition-transform duration-300 origin-left ${
                       active ? 'scale-x-100' : 'scale-x-0'
                     }`}
                   />

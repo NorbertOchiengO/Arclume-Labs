@@ -1,5 +1,6 @@
 import Container from './Container.jsx'
-import { business, LEGAL_LAST_UPDATED } from '../../data/business.js'
+import { LEGAL_LAST_UPDATED } from '../../data/business.js'
+import { useSiteContent } from '../../lib/SiteContent.jsx'
 
 // Shared layout for the Privacy, Terms and Cookies pages.
 export function LegalPage({ title, intro, children }) {
@@ -33,6 +34,7 @@ export function LegalSection({ title, children }) {
 
 // Business identity lines. Optional details only appear once they are filled in business.js.
 export function BusinessIdentity() {
+  const { business } = useSiteContent()
   return (
     <ul>
       <li>

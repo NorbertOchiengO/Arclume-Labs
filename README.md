@@ -93,14 +93,14 @@ The mailto fallback depends on the visitor having an email app set up, which is 
 1. Push this folder to a Git repository.
 2. Import it in Vercel. `vercel.json` sets the framework (Vite), build command, output directory (`dist`) and a rewrite so routes such as `/work` and `/privacy` work on refresh.
 3. Optionally add `VITE_FORM_ENDPOINT`.
-4. After you have a domain, change `og:image` in `index.html` to an absolute URL (`https://your-domain/og-image.jpg`) and add a `Sitemap:` line to `public/robots.txt`.
+4. The production domain (`https://arclumelab.co.ke`) is set in `src/data/business.js` (`SITE_URL`), `index.html` and `public/robots.txt`. The sitemap is regenerated on every `npm run build`.
 
 Page titles and descriptions are set in the browser after load. Search engines that run JavaScript will see them, but social link previews read the static tags in `index.html` (the home page values). This project has not been deployed from this environment.
 
 ## Items needing your confirmation
 
 - Phone numbers use `+254` (Kenya) for `tel:` links. Confirm that is correct for all three.
-- Privacy Policy statements to confirm are true for your business: you do not sell personal data, enquiries are kept only as long as needed (no fixed period is stated), and enquiries arrive at a Gmail address.
+- Privacy Policy statements to confirm are true for your business: you do not sell personal data, enquiries are kept only as long as needed (no fixed period is stated), and enquiries arrive at the studio email address (info@arclumelab.co.ke).
 - Kenya's Data Protection Act, 2019: confirm whether you must register with the Office of the Data Protection Commissioner (small businesses below certain employee and turnover thresholds may be exempt; thresholds and rules can change), and whether you need anything further, such as a data-controller notice.
 - Governing law and dispute resolution are deliberately not stated in the Terms. Add them with a lawyer if you want them.
 - Optional business details (registered name, registration number, postal address) are not published until you add them in `business.js`.

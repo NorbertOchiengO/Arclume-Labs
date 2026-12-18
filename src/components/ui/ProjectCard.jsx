@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 
@@ -79,6 +80,13 @@ export default function ProjectCard({ project, size = 'regular', index = 0, clas
             {project.category} · {project.type}
           </p>
           <p className="leading-relaxed text-slate">{project.description}</p>
+          <Link
+            to={`/work/${project.id}`}
+            aria-label={`${project.title}: read the case study`}
+            className="relative z-10 mt-1 w-fit text-sm font-medium text-electric underline decoration-electric/30 underline-offset-4 transition-colors hover:text-electric-hover hover:decoration-electric-hover"
+          >
+            Read the case study
+          </Link>
           {project.altUrl && (
             <a
               href={project.altUrl}

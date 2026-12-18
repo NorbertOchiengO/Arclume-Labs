@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
 import { BusinessIdentity, LegalPage, LegalSection } from '../components/layout/LegalPage.jsx'
 import { SUBMIT_MODE } from '../lib/contactConfig.js'
-import { business } from '../data/business.js'
+import { useSiteContent } from '../lib/SiteContent.jsx'
 
 export default function Privacy() {
+  const { business } = useSiteContent()
   return (
     <LegalPage
       title="Privacy Policy"
@@ -18,13 +19,18 @@ export default function Privacy() {
         <p>We collect personal information only when you choose to send it to us:</p>
         <ul>
           <li>
-            <strong>Through the enquiry form:</strong> your name, email address, the service you are interested in, and
-            your project details. You may also add your business or organization and an estimated budget; these two
-            are optional.
+            <strong>Through the enquiry form:</strong> your name, email address, the service or product you are
+            interested in, and your project details. You may also add your business or organization, a phone number
+            and an estimated budget; these three are optional.
           </li>
           <li>
-            <strong>If you email or call us directly:</strong> whatever you choose to tell us, such as your email
-            address or phone number.
+            <strong>For spam protection:</strong> when you send the enquiry form, a one-way hash of your IP address is
+            stored with it. We use it only to limit repeated submissions; it cannot be turned back into your address.
+          </li>
+          <li>
+            <strong>If you email, call or message us on WhatsApp directly:</strong> whatever you choose to tell us, such as your email
+            address or phone number. Messages sent through WhatsApp are also handled by WhatsApp under its own privacy
+            policy.
           </li>
         </ul>
         <p>
@@ -66,8 +72,8 @@ export default function Privacy() {
       <LegalSection title="Who else may handle your information">
         <ul>
           <li>
-            <strong>Email provider:</strong> enquiries are received at an email address hosted by Google (Gmail), so
-            Google processes the emails we receive.
+            <strong>Email provider:</strong> enquiries are received at our studio email address, so the email provider
+            that hosts it processes the emails we receive.
           </li>
           <li>
             <strong>Web hosting provider:</strong> the company that hosts this website processes technical request data,
